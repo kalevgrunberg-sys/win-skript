@@ -1,6 +1,8 @@
 ﻿# Skript mis ütleb kas teenus töötab
 
-$teenus = get-service -Name Spooler | select status
+$nimi = Read-Host "Sisesta teenuse nimi"
+
+$teenus = get-service -Name $nimi | select status
 
 if ($teenus.Status -eq "Running")
 {
